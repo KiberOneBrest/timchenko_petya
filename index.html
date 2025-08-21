@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Моделирование на заказ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Общие стили */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0f0f0f;
+            color: #fff;
+            scroll-behavior: smooth;
+        }
+        a { text-decoration: none; color: inherit; }
+        header {
+            background: linear-gradient(135deg, #4CAF50, #2e7d32);
+            padding: 20px 0;
+            text-align: center;
+        }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        nav { margin-top: 10px; }
+        nav a {
+            display: inline-block;
+            margin: 0 12px;
+            padding: 8px 18px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.2);
+            transition: 0.3s;
+            font-weight: 600;
+        }
+        nav a:hover { background: rgba(255,255,255,0.4); }
+
+        section { padding: 60px 20px; max-width: 1200px; margin: 0 auto; }
+        h2 { font-size: 2em; margin-bottom: 30px; text-align: center; }
+
+        /* Liquid glass галерея */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            border-radius: 20px;
+            transition: transform 0.5s;
+        }
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        /* Форма заказа */
+        .order {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+        .order input, .order textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+        .order input::placeholder, .order textarea::placeholder { color: rgba(255,255,255,0.7); }
+        .order button {
+            padding: 15px 30px;
+            background: #4CAF50;
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .order button:hover { background: #45a049; }
+
+        #status { margin-top: 15px; font-weight: 600; }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #111;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>3D Моделирование на заказ</h1>
+    <nav>
+        <a href="#home">Главная</a>
+        <a href="#about">О нас</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#order">Заказать</a>
+    </nav>
+</header>
+
+<section id="home">
+    <h2>Добро пожаловать!</h2>
+    <p style="text-align:center; max-width:800px; margin:auto; line-height:1.6;">
+        Мы создаем 3D модели на заказ. Отправьте параметры модели, мы сделаем её и отправим файл на проверку. После подтверждения — печатаем и передаем готовую модель.
+    </p>
+</section>
+
+<section id="about">
+    <h2>О нас</h2>
+    <p style="text-align:center; max-width:800px; margin:auto; line-height:1.6;">
+        Наша команда профессиональных 3D моделистов работает индивидуально с каждым клиентом. Мы гарантируем качественные модели, быстрые сроки и удобную коммуникацию через Telegram.
+    </p>
+</section>
+
+<section id="gallery">
+    <h2>Примеры работ</h2>
+    <div class="gallery-grid">
+        <div class="gallery-item"><img src="https://via.placeholder.com/300x200?text=Модель+1" alt="Модель 1"></div>
+        <div class="gallery-item"><img src="https://via.placeholder.com/300x200?text=Модель+2" alt="Модель 2"></div>
+        <div class="gallery-item"><img src="https://via.placeholder.com/300x200?text=Модель+3" alt="Модель 3"></div>
+        <div class="gallery-item"><img src="https://via.placeholder.com/300x200?text=Модель+4" alt="Модель 4"></div>
+        <div class="gallery-item"><img src="https://via.placeholder.com/300x200?text=Модель+5" alt="Модель 5"></div>
+        <div class="gallery-item"><img src="https://via.placeholder.com/300x200?text=Модель+6" alt="Модель 6"></div>
+    </div>
+</section>
+
+<section id="order">
+    <h2>Оформить заказ</h2>
+    <div class="order">
+        <input type="text" id="name" placeholder="Ваше имя" required>
+        <input type="text" id="contact" placeholder="Telegram или WhatsApp" required>
+        <textarea id="description" rows="4" placeholder="Описание модели" required></textarea>
+        <input type="text" id="parameters" placeholder="Параметры модели" required>
+        <button onclick="sendTelegram()">Отправить заявку в Telegram</button>
+        <p id="status"></p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 3D Моделирование</p>
+</footer>
+
+<script>
+function sendTelegram() {
+    const name = document.getElementById('name').value;
+    const contact = document.getElementById('contact').value;
+    const description = document.getElementById('description').value;
+    const parameters = document.getElementById('parameters').value;
+
+    if(!name || !contact || !description || !parameters){
+        document.getElementById('status').textContent = "Заполните все поля!";
+        return;
+    }
+
+    const message = `
+Новая заявка:
+Имя: ${name}
+Контакт: ${contact}
+Описание модели: ${description}
+Параметры: ${parameters}
+    `;
+
+    // Вставьте сюда ваш токен и chat_id
+    const BOT_TOKEN = '8334608036:AAFVlfnQGVWfbtKQ1V8bN1MFGinKlQQIrcc';
+    const CHAT_ID = '6688929245';
+
+    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: CHAT_ID, text: message })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.ok){
+            document.getElementById('status').textContent = "Заявка успешно отправлена!";
+            document.getElementById('name').value = '';
+            document.getElementById('contact').value = '';
+            document.getElementById('description').value = '';
+            document.getElementById('parameters').value = '';
+        } else {
+            document.getElementById('status').textContent = "Ошибка отправки.";
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        document.getElementById('status').textContent = "Ошибка сети.";
+    });
+}
+</script>
+
+</body>
+</html>
